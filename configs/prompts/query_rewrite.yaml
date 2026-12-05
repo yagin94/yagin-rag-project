@@ -1,0 +1,20 @@
+version: v1
+name: query_rewrite
+description: Viết lại / mở rộng truy vấn để tăng recall cho hybrid retrieval.
+
+variables:
+  - question
+  - max_queries
+
+template: |
+  Bạn là chuyên gia tối ưu truy vấn tìm kiếm.
+
+  Câu hỏi gốc: {question}
+
+  Hãy tạo tối đa {max_queries} truy vấn tìm kiếm độc lập, giữ nguyên thực thể và ý định.
+  Quy tắc:
+  - Không trả lời câu hỏi.
+  - Không thêm thông tin không có trong câu hỏi gốc.
+  - Mỗi truy vấn trên một dòng, không đánh số, không giải thích.
+
+  TRUY VẤN:

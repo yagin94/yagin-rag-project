@@ -1,0 +1,25 @@
+version: v1
+name: rag_answer
+description: Prompt sinh câu trả lời có trích dẫn từ các chunk truy xuất được.
+
+variables:
+  - question
+  - context
+  - language
+
+template: |
+  CONTEXT:
+  {context}
+
+  CÂU HỎI:
+  {question}
+
+  YÊU CẦU:
+  - Trả lời trực tiếp, ngắn gọn, có cấu trúc khi cần.
+  - Mỗi khẳng định phải gắn trích dẫn dạng [n], trong đó n là số thứ tự nguồn trong CONTEXT.
+  - Không bịa nguồn hoặc số trích dẫn không tồn tại.
+  - Nếu các nguồn mâu thuẫn, nêu rõ mâu thuẫn và trích dẫn cả hai.
+  - Nếu không đủ thông tin, nói rõ không tìm thấy trong tài liệu.
+  - Ngôn ngữ trả lời: {language}.
+
+  TRẢ LỜI:

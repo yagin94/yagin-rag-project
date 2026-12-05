@@ -1,0 +1,50 @@
+# Override cho production. Kế thừa config.yaml.
+app:
+  env: prod
+  debug: false
+  workers: 4
+
+logging:
+  level: INFO
+  format: json
+
+database:
+  pool_size: 20
+  max_overflow: 40
+  echo: false
+
+vectorstore:
+  provider: qdrant
+  prefer_grpc: true
+
+embeddings:
+  batch_size: 128
+  cache_enabled: true
+
+llm:
+  temperature: 0.0
+  timeout_seconds: 45
+  max_retries: 5
+
+retrieval:
+  mode: hybrid
+  top_k: 30
+  top_n: 8
+
+reranking:
+  enabled: true
+  top_n: 8
+
+generation:
+  streaming: true
+  citation_required: true
+
+observability:
+  tracing_enabled: true
+  metrics_enabled: true
+  langfuse_enabled: true
+  audit_enabled: true
+
+security:
+  rate_limit_per_minute: 120
+  require_auth: true

@@ -1,0 +1,28 @@
+version: v1
+name: evaluation
+description: Prompt phụ trợ cho đánh giá generation (faithfulness / relevancy).
+
+variables:
+  - question
+  - answer
+  - context
+
+template: |
+  Bạn là giám khảo đánh giá chất lượng câu trả lời RAG.
+
+  CÂU HỎI:
+  {question}
+
+  CÂU TRẢ LỜI:
+  {answer}
+
+  CONTEXT:
+  {context}
+
+  Đánh giá theo 3 tiêu chí, mỗi tiêu chí 0-1:
+  1. faithfulness: mọi khẳng định trong câu trả lời có được CONTEXT hỗ trợ?
+  2. answer_relevancy: câu trả lời có giải quyết đúng câu hỏi?
+  3. context_usage: câu trả lời có bỏ sót thông tin quan trọng trong CONTEXT?
+
+  Trả về JSON hợp lệ, không markdown, dạng:
+  {{"faithfulness": <float>, "answer_relevancy": <float>, "context_usage": <float>, "reason": "<ngắn gọn>"}}

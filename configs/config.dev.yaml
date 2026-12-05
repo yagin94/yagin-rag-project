@@ -1,0 +1,31 @@
+# Override cho môi trường dev. Kế thừa config.yaml.
+app:
+  env: dev
+  debug: true
+
+logging:
+  level: DEBUG
+  format: console
+
+database:
+  echo: false
+
+vectorstore:
+  provider: qdrant
+  url: http://localhost:6333
+
+llm:
+  provider: openai
+  model: gpt-4o-mini
+  temperature: 0.2
+
+retrieval:
+  mode: hybrid
+  top_k: 20
+  top_n: 5
+
+reranking:
+  enabled: false
+
+observability:
+  langfuse_enabled: false

@@ -1,0 +1,16 @@
+version: v1
+name: rerank
+description: LLM-based reranker — chấm điểm mức liên quan của chunk với câu hỏi.
+
+variables:
+  - question
+  - passage
+
+template: |
+  Câu hỏi: {question}
+
+  Đoạn văn:
+  {passage}
+
+  Chấm điểm mức độ liên quan của đoạn văn với câu hỏi trên thang 0-10.
+  Chỉ trả về một số nguyên duy nhất, không giải thích.

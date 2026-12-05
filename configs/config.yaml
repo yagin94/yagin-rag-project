@@ -1,0 +1,130 @@
+# =============================================================================
+# Yagin RAG — cấu hình mặc định
+# Thứ tự override: file này < config.{env}.yaml < env (RAG__SECTION__KEY)
+# Secret KHÔNG đặt ở đây — dùng biến môi trường (xem .env.example).
+# =============================================================================
+
+app:
+  name: yagin-rag
+  env: dev                      # dev | staging | prod
+  debug: false
+  api_prefix: /api/v1
+  host: 0.0.0.0
+  port: 8000
+  workers: 1
+  cors_origins: ["http://localhost:3000"]
+  request_timeout_seconds: 120
+
+logging:
+  level: INFO                   # DEBUG | INFO | WARNING | ERROR
+  format: console               # console | json
+  redact_keys: ["api_key", "authorization", "token", "password", "secret"]
+
+database:
+  url: postgresql+asyncpg://rag:rag@localhost:5432/rag
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout_seconds: 30
+  echo: false
+
+redis:
+  url: redis://localhost:6379/0
+  max_connections: 20
+
+vectorstore:
+  provider: qdrant              # qdrant | pgvector | chroma
+  collection: yagin_documents
+  url: http://localhost:6333
+  api_key: ""                   # ưu tiên env RAG__VECTORSTORE__API_KEY
+  prefer_grpc: true
+  timeout_seconds: 30
+  upsert_batch_size: 128
+
+embeddings:
+  provider: openai              # openai | sentence_transformer | bge
+  model: text-embedding-3-small
+  dimension: 1536
+  batch_size: 64
+  normalize: true
+  cache_enabled: true
+  cache_dir: data/cache/embeddings
+
+llm:
+  provider: openai              # openai | anthropic | ollama
+  model: gpt-4o-mini
+  temperature: 0.1
+  max_output_tokens: 1024
+  timeout_seconds: 60
+  max_retries: 3
+  base_url: null
+
+ingestion:
+  allowed_extensions: [".pdf", ".html", ".htm", ".md", ".docx", ".txt", ".csv"]
+  max_file_size_mb: 50
+  max_pages: 500
+  ocr_enabled: false
+  fail_fast: false
+  concurrency: 4
+  temp_dir: data/processed
+
+chunking:
+  strategy: recursive           # recursive | semantic | sentence | table_aware
+  chunk_size: 800               # token
+  chunk_overlap: 120            # token
+  min_chunk_size: 80
+  keep_tables: true
+  keep_code_blocks: true
+
+retrieval:
+  mode: hybrid                  # dense | sparse | hybrid
+  top_k: 20
+  top_n: 6                      # sau rerank / đưa vào prompt
+  dense_weight: 0.6
+  sparse_weight: 0.4
+  fusion: rrf                   # rrf | weighted
+  rrf_k: 60
+  score_threshold: 0.0
+  dedupe_by_content_hash: true
+  query_rewrite:
+    enabled: false
+    max_queries: 3
+  filters:
+    tenant_id: null
+    language: null
+
+reranking:
+  enabled: false
+  provider: cross_encoder       # cross_encoder | cohere | llm
+  model: BAAI/bge-reranker-v2-m3
+  top_n: 6
+  batch_size: 32
+
+generation:
+  prompt_version: v1
+  max_context_tokens: 6000
+  citation_required: true
+  low_confidence_on_missing_citation: true
+  language: auto                # auto | vi | en
+  streaming: true
+
+evaluation:
+  dataset_path: data/eval/dataset.jsonl
+  output_dir: data/eval/reports
+  metrics:
+    retrieval: [recall_at_k, mrr, ndcg_at_k]
+    generation: [faithfulness, answer_relevancy, context_precision, context_recall]
+  k_values: [1, 3, 5, 10]
+
+observability:
+  tracing_enabled: true
+  metrics_enabled: true
+  service_name: yagin-rag
+  otlp_endpoint: http://localhost:4317
+  langfuse_enabled: false
+  audit_enabled: true
+
+security:
+  rate_limit_per_minute: 60
+  max_query_length: 2000
+  allowed_hosts: ["*"]
+  require_auth: false

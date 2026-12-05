@@ -1,0 +1,152 @@
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+.installed.cfg
+
+# --- Virtual env / tooling ---------------------------------------------------
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.python-version.bak
+
+# --- Test / coverage ---------------------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# --- Lint / type -------------------------------------------------------------
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# --- OS / editor -------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# --- Logs / runtime ----------------------------------------------------------
+*.log
+logs/
+tmp/
+.celerybeat-schedule
+celerybeat-schedule.*
+
+# --- Data & artifacts (giữ .gitkeep) ----------------------------------------
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/chunks/*
+!data/chunks/.gitkeep
+data/indexes/*
+!data/indexes/.gitkeep
+data/eval/*
+!data/eval/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+
+# --- Models / large files ----------------------------------------------------
+*.bin
+*.pt
+*.onnx
+*.safetensors
+models/
+
+# --- Notebooks ---------------------------------------------------------------
+.ipynb_checkpoints/
+
+# --- Security: secrets, private keys, credentials ----------------------------
+# Tuyệt đối không commit: .env thật, private key, chứng chỉ, credential cloud.
+# (Các mục .env đã chặn ở phần "Virtual env / tooling" phía trên.)
+.netrc
+_netrc
+.pgpass
+.pgpass.conf
+.docker/
+.direnv/
+.envrc
+
+# Private keys & certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+*.ovpn
+*.ppk
+*.gpg
+*.mobileprovision
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+ssh_host_*_key
+*_rsa
+*_ed25519
+
+# Thư mục chứa secret / credential
+secrets/
+secret/
+credentials/
+.credentials/
+.ssh/
+.aws/
+.gcloud/
+.azure/
+.kube/
+
+# File secret / credential phổ biến
+*.secret
+*.secrets
+*secret*.json
+!*.example.json
+*credential*.json
+service-account*.json
+service_account*.json
+gcp-credentials*.json
+.tfvars
+*.tfvars
+*.tfvars.json
+.terraform/
+*.tfstate
+*.tfstate.*
+.streamlit/secrets.toml
+.dbt/profiles.yml
+
+# Docker / k8s / Helm secrets (giữ file *.example.* làm mẫu)
+deploy/k8s/secret*.yaml
+deploy/k8s/*-secret.yaml
+!deploy/k8s/secret.example.yaml
+deploy/helm/**/secrets.yaml
+deploy/helm/**/secret.yaml
+!deploy/helm/**/secret.example.yaml
+
+# Database / runtime local có thể chứa dữ liệu nhạy cảm
+*.sqlite
+*.sqlite3
+*.db
